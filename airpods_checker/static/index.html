@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Linux 上で近くの Bluetooth 広告情報を確認する AirPods チェッカー。純正認証ではなく、参考情報を表示します。">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <title>AirPods Check — Bluetooth 情報チェッカー</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインメニュー">
+      <a class="brand" href="/" aria-label="AirPods Check ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M15.4 8.8c-3.2 0-5.1 2.4-5.1 5.7v4.2c0 2.2 1.2 3.7 3 3.7 1.7 0 2.6-1.2 2.6-3.2v-1.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M24.6 8.8c3.2 0 5.1 2.4 5.1 5.7v4.2c0 2.2-1.2 3.7-3 3.7-1.7 0-2.6-1.2-2.6-3.2v-1.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M13.4 24.6v7.1M26.6 24.6v7.1" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="17.2" stroke="currentColor" stroke-width="1.3" opacity=".38"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>AirPods Check</strong><small>LINUX DEVICE TOOL</small></span>
+      </a>
+
+      <div class="side-label">ツール</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#scanner" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.2 4.2M10.8 7.8v6M7.8 10.8h6"/></svg>
+          <span>Bluetooth チェック</span>
+          <span class="nav-indicator" aria-hidden="true"></span>
+        </a>
+        <a class="nav-link" href="#about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.8v5M12 7.8h.01"/></svg>
+          <span>判定について</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-card">
+        <span class="privacy-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.3c0 4.5-2.8 7.7-7 9.5-4.2-1.8-7-5-7-9.5V6l7-2.8Z"/><path d="m9 12.1 2 2 4.2-4.3"/></svg>
+        </span>
+        <strong>この端末内で動作</strong>
+        <p>検出した Bluetooth 情報は送信・保存されません。</p>
+      </div>
+      <div class="side-version">AIRPODS CHECK <span id="versionLabel">v1.0.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>デバイスユーティリティ</span><i aria-hidden="true">/</i><strong>Bluetooth チェック</strong></div>
+        <div class="topbar-meta">
+          <span class="platform-pill" id="platformPill"><span class="platform-dot"></span> Linux · --</span>
+          <span class="adapter-pill checking" id="adapterPill"><span class="status-dot"></span><span id="adapterPillText">状態を確認中</span></span>
+          <button class="quit-button" id="quitButton" type="button" title="ローカルアプリを終了">終了</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="hero-card" id="scanner" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> BLUETOOTH IDENTITY CHECK</div>
+            <h1 id="heroTitle">AirPods の<br><span>Bluetooth 情報</span>をチェック</h1>
+            <p class="hero-description">近くの Bluetooth 広告を読み取り、AirPods と整合する手がかりを表示します。ペアリングや接続は行いません。</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="scanButton" type="button" disabled>
+                <svg class="button-scan-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.3 15.3 4.3 4.3M10.8 8.2v5.2M8.2 10.8h5.2"/></svg>
+                <span id="scanButtonText">スキャン開始</span>
+                <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <span class="scan-duration"><span class="duration-dot"></span>約 12 秒</span>
+            </div>
+            <div class="hero-footnote"><span class="tiny-shield" aria-hidden="true">✓</span> 情報はこの Linux 端末内だけで処理されます</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-label label-device"><span class="label-wave"></span><span><b>近くのデバイス</b><small>Bluetooth LE / Classic</small></span></div>
+            <img src="/static/hero-airpods.svg" alt="" class="hero-product-art">
+            <div class="art-label label-scan"><span class="scan-ring"><i></i></span><span><b>ローカルスキャン</b><small>接続・ペアリングなし</small></span></div>
+            <span class="art-spark spark-a"></span><span class="art-spark spark-b"></span>
+          </div>
+          <div class="hero-corner-tag"><span class="corner-check">✓</span> Linux ARM64 対応</div>
+        </section>
+
+        <section class="caution-banner" aria-label="重要な注意">
+          <span class="caution-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 21 20H3L12 3.5Z"/><path d="M12 9v4.8M12 17.2h.01"/></svg>
+          </span>
+          <div><strong>このアプリは純正認証・真贋鑑定を行いません。</strong><span>Bluetooth の名前や製造元 ID はコピーできるため、表示結果だけで本物と断定することはできません。</span></div>
+          <a href="#about" class="banner-link">判定の限界 <span aria-hidden="true">→</span></a>
+        </section>
+
+        <div class="content-grid">
+          <section class="results-card surface-card" aria-labelledby="resultsTitle">
+            <div class="section-heading results-heading">
+              <div>
+                <div class="section-kicker">SCAN REPORT</div>
+                <h2 id="resultsTitle">スキャン結果</h2>
+                <p class="section-subtitle" id="resultsSubtitle">周辺のデバイスを検出して、公開情報を確認します。</p>
+              </div>
+              <div class="result-summary" id="resultSummary" hidden>
+                <span class="summary-count" id="resultCount">0</span>
+                <span>台を検出</span>
+              </div>
+            </div>
+
+            <div class="result-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="表示するデバイス">
+                <button class="filter-tab active" id="candidateTab" type="button" role="tab" aria-selected="true" data-filter="candidates">AirPods 候補 <span id="candidateCount" class="tab-count">0</span></button>
+                <button class="filter-tab" id="allTab" type="button" role="tab" aria-selected="false" data-filter="all">周辺すべて <span id="allCount" class="tab-count">0</span></button>
+              </div>
+              <span class="result-timestamp" id="resultTimestamp"></span>
+            </div>
+
+            <div id="scanProgress" class="scan-progress" hidden aria-live="polite">
+              <div class="progress-visual"><span class="progress-radar"><i></i><i></i><i></i></span></div>
+              <div class="progress-copy"><strong>周辺をスキャンしています…</strong><span id="progressMessage">Bluetooth デバイスの広告を読み取っています</span></div>
+              <progress class="progress-track" id="progressBar" max="100" value="0" aria-label="スキャンの進行状況"></progress>
+              <span class="progress-seconds" id="progressSeconds">12 秒</span>
+            </div>
+
+            <div id="scanError" class="scan-error" role="alert" hidden></div>
+            <div id="results" class="results-list" aria-live="polite" aria-busy="false">
+              <div class="empty-state loading-state">
+                <span class="empty-icon"><span class="mini-spinner"></span></span>
+                <strong>Bluetooth の状態を確認しています</strong>
+                <span>アダプターの準備ができるとスキャンできます。</span>
+              </div>
+            </div>
+            <div class="results-footer" id="resultsFooter" hidden>
+              <span><i class="privacy-mini-icon">⌁</i> MAC アドレスは一覧で一部をマスクしています</span>
+              <span>真贋判定: <b>未検証</b></span>
+            </div>
+          </section>
+
+          <aside class="info-column">
+            <section class="info-card check-card surface-card" aria-labelledby="checkInfoTitle">
+              <div class="section-kicker">WHAT WE LOOK AT</div>
+              <h2 id="checkInfoTitle">確認する手がかり</h2>
+              <p class="info-intro">Bluetooth の公開情報から、次の項目を表示します。</p>
+              <div class="clue-list">
+                <div class="clue-item">
+                  <span class="clue-icon clue-name"><svg viewBox="0 0 24 24"><path d="M7 5.5h10M7 10.5h10M7 15.5h6"/><circle cx="18" cy="17.5" r="2.5"/></svg></span>
+                  <span><b>デバイス名</b><small>AirPods を含む表示名か</small></span>
+                </div>
+                <div class="clue-item">
+                  <span class="clue-icon clue-apple"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 7v5.2c0 4.1-2.7 7.2-7 8.6-4.3-1.4-7-4.5-7-8.6V7l7-3.5Z"/><path d="M9 12.3h6M12 9.3v6"/></svg></span>
+                  <span><b>製造元 ID</b><small>Apple の ID 0x004C があるか</small></span>
+                </div>
+                <div class="clue-item">
+                  <span class="clue-icon clue-audio"><svg viewBox="0 0 24 24"><path d="M4.5 9v6h4l5 4V5l-5 4h-4Z"/><path d="M17 9a4.3 4.3 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/></svg></span>
+                  <span><b>音声プロファイル</b><small>一般的な Bluetooth 音声情報</small></span>
+                </div>
+              </div>
+              <div class="clue-note"><span class="note-dot"></span>一致しても純正の証明にはなりません</div>
+            </section>
+
+            <section class="info-card limitation-card surface-card" id="about" aria-labelledby="limitationTitle">
+              <div class="limitation-topline"><span class="limitation-icon"><svg viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.3c0 4.5-2.8 7.7-7 9.5-4.2-1.8-7-5-7-9.5V6l7-2.8Z"/><path d="M12 8.5v4.4M12 16.1h.01"/></svg></span><span class="section-kicker">IMPORTANT</span></div>
+              <h2 id="limitationTitle">なぜ断定できない？</h2>
+              <p>近くの機器が公開する名前・Bluetooth 情報は、第三者が模倣できます。このアプリは Apple の秘密鍵による認証や製品内部の検査を行いません。</p>
+              <div class="recommendation">
+                <span class="recommendation-check">✓</span>
+                <span><b>購入元と実機で確認を</b><small>不安な場合は購入元または Apple 正規サービスプロバイダへご相談ください。</small></span>
+              </div>
+            </section>
+
+            <section class="setup-card surface-card" id="setupPanel" hidden aria-labelledby="setupTitle">
+              <div class="setup-heading"><span class="setup-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M5.5 8.5 12 3l6.5 5.5M5.5 15.5 12 21l6.5-5.5"/></svg></span><div><div class="section-kicker">BLUETOOTH SETUP</div><h2 id="setupTitle">Bluetooth の準備</h2></div></div>
+              <p class="setup-message" id="setupMessage"></p>
+              <ul class="setup-steps" id="setupSteps"></ul>
+              <button class="text-button" id="refreshStatusButton" type="button">状態を再確認 <span aria-hidden="true">↻</span></button>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="page-footer">
+          <span><b>AirPods Check</b> は独立したオープンソースの参考ツールです。Apple Inc. とは提携していません。</span>
+          <span class="footer-tech"><span id="footerPlatform">Linux</span> <i></i> BlueZ</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

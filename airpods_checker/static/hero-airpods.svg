@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <defs>
+    <linearGradient id="case" x1="143" y1="188" x2="391" y2="334" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e7e9f5"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="180" y1="145" x2="364" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fafbff"/>
+      <stop offset="1" stop-color="#e8ebf8"/>
+    </linearGradient>
+    <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e6e8f2"/>
+    </linearGradient>
+    <filter id="shadow" x="92" y="52" width="378" height="307" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <ellipse cx="286" cy="311" rx="161" ry="23" fill="#6559b8" fill-opacity=".13" filter="url(#shadow)"/>
+  <g transform="rotate(-8 283 206)">
+    <path d="M194 155c0-21 17-38 38-38h106c21 0 38 17 38 38v37H194v-37Z" fill="url(#lid)" stroke="#d7d9e8" stroke-width="2"/>
+    <path d="M209 159c0-8 7-15 15-15h120c8 0 15 7 15 15" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M164 190c0-17 14-31 31-31h149c26 0 47 21 47 47v45c0 31-25 56-56 56H220c-31 0-56-25-56-56v-61Z" fill="url(#case)" stroke="#d9dce9" stroke-width="2"/>
+    <path d="M165 202h225" stroke="#d5d9e7" stroke-width="2"/>
+    <path d="M180 211h197" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+    <rect x="260" y="266" width="25" height="10" rx="5" fill="#dce0ed"/>
+    <circle cx="272.5" cy="271" r="2.3" fill="#6bd2b3"/>
+    <path d="M213 169c0-10 8-18 18-18h23v11c0 10-8 18-18 18h-5c-10 0-18-1-18-11Z" fill="#f7f8ff" stroke="#e2e5f1" stroke-width="1.5"/>
+    <path d="M316 151h23c10 0 18 8 18 18s-8 11-18 11h-5c-10 0-18-8-18-18v-11Z" fill="#f7f8ff" stroke="#e2e5f1" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(-13 166 114)">
+    <path d="M147 53c-16 0-27 13-27 31v37c0 12 6 20 16 20 9 0 14-7 14-18v-9" fill="url(#bud)" stroke="#d6d9e6" stroke-width="2"/>
+    <path d="M136 139v37c0 8 6 14 14 14s14-6 14-14v-24" fill="url(#bud)" stroke="#d6d9e6" stroke-width="2"/>
+    <path d="M138 178h22" stroke="#d2d6e5" stroke-width="2"/>
+  </g>
+  <g transform="rotate(13 397 113)">
+    <path d="M415 53c16 0 27 13 27 31v37c0 12-6 20-16 20-9 0-14-7-14-18v-9" fill="url(#bud)" stroke="#d6d9e6" stroke-width="2"/>
+    <path d="M426 139v37c0 8-6 14-14 14s-14-6-14-14v-24" fill="url(#bud)" stroke="#d6d9e6" stroke-width="2"/>
+    <path d="M402 178h22" stroke="#d2d6e5" stroke-width="2"/>
+  </g>
+</svg>
